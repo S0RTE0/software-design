@@ -79,7 +79,7 @@ def analyze_textlog(log_text):
         elif line.startswith("enemy"):
             enemy_actions += 1
 
-    most_common_event = Counter(events_list).most_common(1)[0][0]  # cortege
+    most_common_event = Counter(events_list).most_common(1)[0][0]
     return {
         "char_count": char_count,
         "word_count": word_count,
