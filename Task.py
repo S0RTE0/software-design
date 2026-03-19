@@ -1,5 +1,7 @@
 from collections import Counter
 from pprint import pprint
+import achievements
+import reports
 
 characters = [
 
@@ -79,7 +81,7 @@ def analyze_textlog(log_text):
         elif line.startswith("enemy"):
             enemy_actions += 1
 
-    most_common_event = Counter(events_list).most_common(1)[0][0]  # cortege
+    most_common_event = Counter(events_list).most_common(1)[0][0]
     return {
         "char_count": char_count,
         "word_count": word_count,
@@ -132,3 +134,23 @@ def generate_report(events, log_text, characters):
 
 report = generate_report(events, textlog, characters)
 pprint(report, width=70)
+
+char_stats = analyze_characters(characters)
+for i in range(len(characters)):
+    characters[i]["efficiency"] = char_stats[i]["total_score"]
+
+updated_characters = achievements.assign_achievements(characters)
+
+filtered_characters = []
+for char in updated_characters:
+    if len(char["achievements"]) > 0:
+        filtered_characters.append(char)
+
+
+def get_efficiency(char):
+    return char["efficiency"]
+
+
+filtered_characters.sort(key=get_efficiency, reverse=True)
+
+reports.write_report(filtered_characters, "report.txt")
