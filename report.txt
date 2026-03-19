@@ -1,0 +1,18 @@
+--- Game Session Report ---
+Session: Session_001
+
+Player: Dimp
+Status: Alive
+Achievements: None
+Efficiency: 50
+---------------------------
+Player: Vovp
+Status: Alive
+Achievements: MVP
+Efficiency: 65
+---------------------------
+Player: Adrianp
+Status: Alive
+Achievements: Support Pillar
+Efficiency: 20
+---------------------------
